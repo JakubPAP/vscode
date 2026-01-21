@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Jakub Papież — Front-end Developer</title>
+    <meta
+      name="description"
+      content="Portfolio junior front-end developer: React, TypeScript, UI. Projekty, umiejętności i kontakt."
+    />
+
+    <!-- SEO / Open Graph -->
+    <meta property="og:title" content="Jakub Papież — Front-end Developer" />
+    <meta
+      property="og:description"
+      content="React • TypeScript • UI. Zobacz projekty i skontaktuj się."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Favicon (inline SVG) -->
+    <link
+      rel="icon"
+      href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%23a855f7"/><stop offset="1" stop-color="%2322d3ee"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="%23060212"/><path d="M32 10 50 20v24L32 54 14 44V20L32 10Z" fill="none" stroke="url(%23g)" stroke-width="3"/><path d="M24 26l8-5 8 5v12l-8 5-8-5V26Z" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2"/></svg>'
+    />
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#060212",
+              ink2: "#0B0820",
+              accent: "#A855F7", // purple
+              accent2: "#22D3EE", // cyan
+              accent3: "#22C55E", // green (opcjonalnie)
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      }
+
+      /* Skip link */
+      .skip-link {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        transform: translateY(-200%);
+        transition: transform 200ms ease;
+        z-index: 1000;
+      }
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      /* Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 700ms ease, transform 700ms ease;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Underline hover (enterprise) */
+      .u-anim {
+        position: relative;
+      }
+      .u-anim::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        height: 2px;
+        width: 0;
+        background: linear-gradient(90deg, rgba(168, 85, 247, 0.9), rgba(34, 211, 238, 0.9));
+        transition: width 220ms ease;
+        border-radius: 999px;
+        opacity: 0.9;
+      }
+      .u-anim:hover::after,
+      .u-anim[aria-current="true"]::after {
+        width: 100%;
+      }
+
+      /* Focus visible */
+      :focus-visible {
+        outline: 2px solid rgba(168, 85, 247, 0.55);
+        outline-offset: 2px;
+        border-radius: 14px;
+      }
+
+      /* Shiny CTA */
+      .shine {
+        position: relative;
+        overflow: hidden;
+      }
+      .shine::before {
+        content: "";
+        position: absolute;
+        top: -120%;
+        left: -60%;
+        width: 60%;
+        height: 300%;
+        transform: rotate(25deg);
+        background: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0),
+          rgba(255, 255, 255, 0.28),
+          rgba(255, 255, 255, 0)
+        );
+        transition: left 650ms ease;
+      }
+      .shine:hover::before {
+        left: 130%;
+      }
+
+      /* Spotlight (mousemove) */
+      .spotlight {
+        --sx: 50%;
+        --sy: 20%;
+        background: radial-gradient(
+            800px circle at var(--sx) var(--sy),
+            rgba(168, 85, 247, 0.18),
+            transparent 55%
+          ),
+          radial-gradient(900px circle at calc(var(--sx) + 120px) calc(var(--sy) + 100px), rgba(34, 211, 238, 0.12), transparent 58%);
+      }
+
+      /* Mobile menu animation */
+      .menu-panel {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 280ms ease;
+      }
+      .menu-panel.open {
+        max-height: 520px;
+      }
+
+      /* Hamburger -> X */
+      .burger-line {
+        transition: transform 220ms ease, opacity 220ms ease;
+        transform-origin: center;
+      }
+      .burger.open .l1 {
+        transform: translateY(6px) rotate(45deg);
+      }
+      .burger.open .l2 {
+        opacity: 0;
+      }
+      .burger.open .l3 {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      /* Modal */
+      .modal-backdrop {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease;
+      }
+      .modal-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .modal-panel {
+        transform: translateY(10px);
+        opacity: 0;
+        transition: transform 220ms ease, opacity 220ms ease;
+      }
+      .modal-backdrop.open .modal-panel {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-ink text-white antialiased">
+    <!-- Skip link -->
+    <a
+      href="#main"
+      class="skip-link inline-flex items-center rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white"
+    >
+      Przejdź do treści
+    </a>
+
+    <div id="top"></div>
+
+    <!-- NAVBAR -->
+    <header id="siteHeader" class="sticky top-0 z-50 border-b border-white/10 bg-ink/70 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <!-- Brand -->
+        <a href="#top" class="group inline-flex items-center gap-2">
+          <!-- Icon -->
+          <span
+            class="relative inline-flex h-9 w-9 items-center justify-center rounded-2xl border border-white/10 bg-white/5 transition group-hover:border-white/20 group-hover:bg-white/10"
+            aria-hidden="true"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z"
+                stroke="rgba(168,85,247,0.95)"
+                stroke-width="1.7"
+              />
+              <path
+                d="M7.8 9.2L12 6.8L16.2 9.2V14.8L12 17.2L7.8 14.8V9.2Z"
+                stroke="rgba(255,255,255,0.55)"
+                stroke-width="1.2"
+              />
+            </svg>
+          </span>
+
+          <span class="font-bold tracking-tight text-white">
+            Jakub Papież
+          </span>
+
+          <span
+            class="hidden md:inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80 transition group-hover:border-white/20"
+          >
+            Front-end • React • TypeScript
+          </span>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden items-center gap-6 text-sm text-white/80 md:flex" aria-label="Główna nawigacja">
+          <a class="u-anim transition hover:text-white" data-nav href="#projekty">Projekty</a>
+          <a class="u-anim transition hover:text-white" data-nav href="#umiejetnosci">Umiejętności</a>
+          <a class="u-anim transition hover:text-white" data-nav href="#o-mnie">O mnie</a>
+          <a class="u-anim transition hover:text-white" data-nav href="#kontakt">Kontakt</a>
+
+          <!-- CV placeholder -->
+          <a
+            href="#"
+            class="shine inline-flex items-center rounded-xl bg-gradient-to-r from-accent to-accent2 px-4 py-2 font-semibold text-slate-950 transition hover:opacity-95 ring-1 ring-white/10"
+            onclick="alert('Podmień ten link na plik CV, np. ./cv-jakub-papiez.pdf'); return false;"
+          >
+            Pobierz CV
+          </a>
+        </nav>
+
+        <!-- Mobile controls -->
+        <div class="md:hidden flex items-center gap-2">
+          <a
+            href="tel:+48503779952"
+            class="inline-flex items-center rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/10 hover:border-white/20"
+            aria-label="Zadzwoń"
+          >
+            Zadzwoń
+          </a>
+
+          <button
+            id="menuBtn"
+            type="button"
+            class="burger inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-accent to-accent2 px-3 py-2 text-sm font-semibold text-slate-950 transition hover:opacity-95 ring-1 ring-white/10"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <span class="sr-only">Otwórz menu</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path class="burger-line l1" d="M4 7h16" stroke="rgba(2,6,23,0.9)" stroke-width="2" stroke-linecap="round"/>
+              <path class="burger-line l2" d="M4 12h16" stroke="rgba(2,6,23,0.9)" stroke-width="2" stroke-linecap="round"/>
+              <path class="burger-line l3" d="M4 17h16" stroke="rgba(2,6,23,0.9)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="menu-panel md:hidden border-t border-white/10 bg-ink/95 backdrop-blur">
+        <div class="mx-auto max-w-6xl px-4 py-4">
+          <div class="grid gap-2 text-sm">
+            <a class="rounded-xl px-4 py-3 text-white/80 hover:bg-white/5 hover:text-white transition" data-nav href="#projekty">Projekty</a>
+            <a class="rounded-xl px-4 py-3 text-white/80 hover:bg-white/5 hover:text-white transition" data-nav href="#umiejetnosci">Umiejętności</a>
+            <a class="rounded-xl px-4 py-3 text-white/80 hover:bg-white/5 hover:text-white transition" data-nav href="#o-mnie">O mnie</a>
+            <a class="rounded-xl px-4 py-3 text-white/80 hover:bg-white/5 hover:text-white transition" data-nav href="#kontakt">Kontakt</a>
+
+            <div class="mt-2 grid grid-cols-2 gap-2">
+              <a
+                class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-3 font-semibold text-white transition hover:bg-white/10 hover:border-white/20"
+                href="https://github.com/JakubPAP"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+              </a>
+              <a
+                class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-3 font-semibold text-white transition hover:bg-white/10 hover:border-white/20"
+                href="https://vercel.com/jakubpaps-projects"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Vercel
+              </a>
+              <a
+                class="col-span-2 shine inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-accent to-accent2 px-4 py-3 font-semibold text-slate-950 transition hover:opacity-95 ring-1 ring-white/10"
+                href="#"
+                onclick="alert('Podmień ten link na plik CV, np. ./cv-jakub-papiez.pdf'); return false;"
+              >
+                Pobierz CV
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO (spotlight + micro interactions) -->
+      <section class="spotlight relative overflow-hidden">
+        <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink to-ink2"></div>
+        <div class="absolute -top-24 right-0 -z-10 h-72 w-72 rounded-full bg-accent/10 blur-3xl"></div>
+        <div class="absolute -bottom-24 left-0 -z-10 h-72 w-72 rounded-full bg-accent2/10 blur-3xl"></div>
+
+        <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
+          <!-- Left -->
+          <div class="reveal">
+            <p class="text-sm text-white/70">Portfolio junior front-end developer</p>
+
+            <h1 class="mt-3 text-4xl font-bold tracking-tight text-white md:text-5xl">
+              Front-end Developer: <span class="text-white">React, TypeScript, UI</span>
+            </h1>
+
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-white/75">
+              Buduję responsywne interfejsy, dbam o dostępność i czysty kod. Dopięte detale: semantyka,
+              performance, komponenty i spójny design system.
+            </p>
+
+            <!-- Badges -->
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80">React</span>
+              <span class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80">TypeScript</span>
+              <span class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80">Tailwind</span>
+              <span class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80">Next.js</span>
+            </div>
+
+            <!-- CTA -->
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#projekty"
+                class="shine inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-accent to-accent2 px-5 py-3 text-sm font-bold text-slate-950 transition hover:opacity-95 ring-1 ring-white/10"
+              >
+                Zobacz projekty
+              </a>
+
+              <a
+                href="#kontakt"
+                class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10 hover:border-white/20"
+              >
+                Skontaktuj się
+              </a>
+            </div>
+
+            <!-- Quick links -->
+            <div class="mt-6 flex flex-wrap gap-3 text-sm">
+              <a
+                class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-white/80 transition hover:bg-white/10 hover:border-white/20 hover:text-white"
+                href="https://www.linkedin.com/in/jakub-papie%C5%BC-87804029b"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn <span class="text-white/40">→</span>
+              </a>
+              <a
+                class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-white/80 transition hover:bg-white/10 hover:border-white/20 hover:text-white"
+                href="https://github.com/JakubPAP"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub <span class="text-white/40">→</span>
+              </a>
+              <a
+                class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-white/80 transition hover:bg-white/10 hover:border-white/20 hover:text-white"
+                href="https://vercel.com/jakubpaps-projects"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Vercel <span class="text-white/40">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: profile card -->
+          <div class="reveal flex items-center justify-center">
+            <div class="w-full max-w-sm rounded-2xl border border-white/10 bg-white/5 p-6 shadow-sm transition hover:border-white/20 hover:bg-white/10">
+              <div class="flex items-center gap-4">
+                <div class="relative h-16 w-16 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+                  <div class="flex h-full w-full items-center justify-center text-xs text-white/70">
+                    Avatar
+                  </div>
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-accent/15 to-accent2/10"></div>
+                </div>
+
+                <div class="min-w-0">
+                  <p class="font-bold truncate">Jakub Papież</p>
+                  <p class="text-sm text-white/70 truncate">Junior Front-end Developer</p>
+                </div>
+              </div>
+
+              <div class="mt-6 grid grid-cols-2 gap-3 text-sm">
+                <div class="rounded-xl border border-white/10 bg-ink2/40 p-3">
+                  <p class="text-white/50">E-mail</p>
+                  <p class="mt-1 font-semibold break-words">
+                    <a class="hover:text-white transition" href="mailto:papiezjakub4@gmail.com">
+                      papiezjakub4@gmail.com
+                    </a>
+                  </p>
+                </div>
+
+                <div class="rounded-xl border border-white/10 bg-ink2/40 p-3">
+                  <p class="text-white/50">Telefon</p>
+                  <p class="mt-1 font-semibold">
+                    <a class="hover:text-white transition" href="tel:+48503779952">503 779 952</a>
+                  </p>
+                </div>
+
+                <div class="rounded-xl border border-white/10 bg-ink2/40 p-3">
+                  <p class="text-white/50">Priorytet</p>
+                  <p class="mt-1 font-semibold">A11y • Clean UI</p>
+                </div>
+
+                <div class="rounded-xl border border-white/10 bg-ink2/40 p-3">
+                  <p class="text-white/50">Deploy</p>
+                  <p class="mt-1 font-semibold">Vercel</p>
+                </div>
+              </div>
+
+              <div class="mt-6 flex gap-2">
+                <a
+                  class="shine inline-flex flex-1 items-center justify-center rounded-xl bg-gradient-to-r from-accent to-accent2 px-4 py-3 text-sm font-bold text-slate-950 transition hover:opacity-95 ring-1 ring-white/10"
+                  href="#kontakt"
+                >
+                  Napisz do mnie
+                </a>
+                <a
+                  class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10 hover:border-white/20"
+                  href="https://www.linkedin.com/in/jakub-papie%C5%BC-87804029b"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Otwórz LinkedIn"
+                  title="LinkedIn"
+                >
+                  in
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HIGHLIGHTS (between Hero and Projects) -->
+      <section class="spotlight border-t border-white/10">
+        <div class="mx-auto max-w-6xl px-4 py-14">
+          <div class="reveal mb-8">
+            <h2 class="text-2xl font-bold tracking-tight">Highlights</h2>
+            <p class="mt-2 max-w-2xl text-sm text-white/70">
+              Trzy rzeczy, które rekruter powinien wiedzieć w 15 sekund.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div class="reveal rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-white/20 hover:bg-white/10">
+              <p class="text-xs text-white/60">Co robię</p>
+              <h3 class="mt-2 text-lg font-bold">Składam UI od komponentów</h3>
+              <p class="mt-2 text-sm text-white/70">
+                Responsywne sekcje, formularze, nawigacje. Dbam o spójność, dostępność i czytelne stany UI.
+              </p>
+            </div>
+
+            <div class="reveal rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-white/20 hover:bg-white/10">
+              <p class="text-xs text-white/60">Jak pracuję</p>
+              <h3 class="mt-2 text-lg font-bold">Czysty kod i detale</h3>
+              <p class="mt-2 text-sm text-white/70">
+                Konsekwentne nazewnictwo, komponentowość, focus na A11y, performance i czytelne PR-y.
+              </p>
+            </div>
+
+            <div class="reveal rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-white/20 hover:bg-white/10">
+              <p class="text-xs text-white/60">Czego szukam</p>
+              <h3 class="mt-2 text-lg font-bold">Junior / staż</h3>
+              <p class="mt-2 text-sm text-white/70">
+                Zespół z code review i dobrymi praktykami. Chcę szybko rosnąć w React/TypeScript i UI.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS (Accenture-like case study + modal details) -->
+      <section id="projekty" class="mx-auto max-w-6xl px-4 py-16">
+        <div class="reveal mb-10">
+          <h2 class="text-2xl font-bold tracking-tight">Projekty</h2>
+          <p class="mt-2 max-w-2xl text-sm text-white/70">
+            
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6">
+          <!-- Project 1 -->
+          <article
+            class="tilt-card reveal rounded-2xl border border-white/10 bg-white/5 p-6 shadow-sm transition hover:border-white/20 hover:bg-white/10"
+            data-project="p1"
+          >
+            <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-full border border-white/10 bg-ink2/40 px-3 py-1 text-xs text-white/70">Case study</span>
+                  <span class="text-xs text-white/50">Project 01</span>
+                </div>
+
+                <h3 class="mt-3 text-xl font-bold tracking-tight">
+                  Pierwsza strona (GitHub Pages)
+                </h3>
+
+                <p class="mt-2 max-w-3xl text-sm text-white/70">
+                  Projekt bazowy pokazujący fundamenty: layout, responsywność i struktura strony. Dobry punkt odniesienia do progresu.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <a
+                  class="shine inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-accent to-accent2 px-4 py-2 text-sm font-bold text-slate-950 transition hover:opacity-95 ring-1 ring-white/10"
+                  href="https://jakubpap.github.io/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Live (Pages)
+                </a>
+                <a
+                  class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10 hover:border-white/20"
+                  href="https://github.com/JakubPAP/JakubPAP.github.io"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Repo
+                </a>
+                <a
+                  class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10 hover:border-white/20"
+                  href="https://github.com/JakubPAP/JakubPAP.github.io/commit/b0dee49f1d301ac7f23470a983794f08e91df848"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Commit
+                </a>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-4">
+              <div class="rounded-2xl border border-white/10 bg-ink2/40 p-4">
+                <p class="text-xs text-white/50">Cel</p>
+                <p class="mt-2 text-sm font-semibold text-white/85">
+                  Zbudować pierwszą stronę i opanować podstawy UI.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-ink2/40 p-4">
+                <p class="text-xs text-white/50">Zakres</p>
+                <p class="mt-2 text-sm text-white/70">
+                  Sekcje, nawigacja, podstawowa responsywność.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-ink2/40 p-4">
+                <p class="text-xs text-white/50">Tech</p>
+                <p class="mt-2 text-sm text-white/70">
+                  HTML • CSS • JS
+                </p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-ink2/40 p-4">
+                <p class="text-xs text-white/50">Rezultat</p>
+                <p class="mt-2 text-sm text-white/70">
+                  Działający deployment na GitHub Pages.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <button
+                class="u-anim inline-flex items-center gap-2 text-sm font-bold text-white/90 hover:text-white transition"
+                type="button"
+                data-open-modal="p1"
+                aria-haspopup="dialog"
+              >
+                Zobacz szczegóły <span class="text-white/40">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article
+            class="tilt-card reveal rounded-2xl border border-white/10 bg-white/5 p-6 shadow-sm transition hover:border-white/20 hover:bg-white/10"
+            data-project="p2"
+          >
+            <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-full border border-white/10 bg-ink2/40 px-3 py-1 text-xs text-white/70">Case study</span>
+                  <span class="text-xs text-white/50">Project 02</span>
+                </div>
+
+                <h3 class="mt-3 text-xl font-bold tracking-tight">
+                  Odświeżona strona uczelni (Landing)
+                </h3>
+
+                <p class="mt-2 max-w-3xl text-sm text-white/70">
+                  Nowoczesny landing z naciskiem na czytelność sekcji, spójność i szybkie ładowanie. Deployment na Vercel.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <a
+                  class="shine inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-accent to-accent2 px-4 py-2 text-sm font-bold text-slate-950 transition hover:opacity-95 ring-1 ring-white/10"
+                  href="https://civitas-nextgen-landing.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Live / Demo
+                </a>
+                <a
+                  class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10 hover:border-white/20"
+                  href="https://vercel.com/jakubpaps-projects"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Vercel
+                </a>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-4">
+              <div class="rounded-2xl border border-white/10 bg-ink2/40 p-4">
+                <p class="text-xs text-white/50">Cel</p>
+                <p class="mt-2 text-sm font-semibold text-white/85">
+                  Odświeżyć prezentację treści i poprawić UX.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-ink2/40 p-4">
+                <p class="text-xs text-white/50">Zakres</p>
+                <p class="mt-2 text-sm text-white/70">
+                  Sekcje, CTA, układ i responsywność.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-ink2/40 p-4">
+                <p class="text-xs text-white/50">Tech</p>
+                <p class="mt-2 text-sm text-white/70">
+                  Next.js • Tailwind • Vercel
+                </p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-ink2/40 p-4">
+                <p class="text-xs text-white/50">Rezultat</p>
+                <p class="mt-2 text-sm text-white/70">
+                  Przejrzysty landing gotowy do iteracji.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <button
+                class="u-anim inline-flex items-center gap-2 text-sm font-bold text-white/90 hover:text-white transition"
+                type="button"
+                data-open-modal="p2"
+                aria-haspopup="dialog"
+              >
+                Zobacz szczegóły <span class="text-white/40">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article
+            class="tilt-card reveal rounded-2xl border border-white/10 bg-white/5 p-6 shadow-sm transition hover:border-white/20 hover:bg-white/10"
+            data-project="p3"
+          >
+            <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-full border border-white/10 bg-ink2/40 px-3 py-1 text-xs text-white/70">Case study</span>
+                  <span class="text-xs text-white/50">Project 03</span>
+                </div>
+
+                <h3 class="mt-3 text-xl font-bold tracking-tight">
+                  UI Components Lab (portfolio module)
+                </h3>
+
+                <p class="mt-2 max-w-3xl text-sm text-white/70">
+                  Koncept modułu portfolio: zestaw kart, przycisków, formularzy i nawigacji w spójnej stylistyce.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <a
+                  class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10 hover:border-white/20"
+                  href="https://github.com/JakubPAP"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </a>
+                <a
+                  class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10 hover:border-white/20"
+                  href="https://vercel.com/jakubpaps-projects"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Vercel
+                </a>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-4">
+              <div class="rounded-2xl border border-white/10 bg-ink2/40 p-4">
+                <p class="text-xs text-white/50">Cel</p>
+                <p class="mt-2 text-sm font-semibold text-white/85">
+                  Szybko składać strony z gotowych komponentów.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-ink2/40 p-4">
+                <p class="text-xs text-white/50">Zakres</p>
+                <p class="mt-2 text-sm text-white/70">
+                  Cards, buttons, modal, form, nav.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-ink2/40 p-4">
+                <p class="text-xs text-white/50">Tech</p>
+                <p class="mt-2 text-sm text-white/70">
+                  React • TS • Tailwind
+                </p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-ink2/40 p-4">
+                <p class="text-xs text-white/50">Rezultat</p>
+                <p class="mt-2 text-sm text-white/70">
+                  Spójny styl i szybka iteracja UI.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <button
+                class="u-anim inline-flex items-center gap-2 text-sm font-bold text-white/90 hover:text-white transition"
+                type="button"
+                data-open-modal="p3"
+                aria-haspopup="dialog"
+              >
+                Zobacz szczegóły <span class="text-white/40">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS (hover highlight + animation) -->
+      <section id="umiejetnosci" class="border-y border-white/10 bg-ink2/30">
+        <div class="mx-auto max-w-6xl px-4 py-16">
+          <div class="reveal mb-10">
+            <h2 class="text-2xl font-bold tracking-tight">Umiejętności</h2>
+            <p class="mt-2 max-w-2xl text-sm text-white/70">
+              
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+            <!-- Front-end -->
+            <div
+              class="skills-card reveal rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-white/20 hover:bg-white/10"
+              data-skillcard
+            >
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold">Front-end</h3>
+                <span class="text-xs text-white/60">Comfort level</span>
+              </div>
+
+              <div class="mt-5 space-y-4">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-white/85 font-semibold">React</span>
+                    <span class="text-white/50">75%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div class="skill-bar h-2 rounded-full bg-gradient-to-r from-accent to-accent2" style="width: 75%"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-white/85 font-semibold">TypeScript</span>
+                    <span class="text-white/50">70%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div class="skill-bar h-2 rounded-full bg-gradient-to-r from-accent to-accent2" style="width: 70%"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-white/85 font-semibold">Next.js</span>
+                    <span class="text-white/50">65%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div class="skill-bar h-2 rounded-full bg-gradient-to-r from-accent to-accent2" style="width: 65%"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-white/85 font-semibold">Tailwind CSS</span>
+                    <span class="text-white/50">75%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div class="skill-bar h-2 rounded-full bg-gradient-to-r from-accent to-accent2" style="width: 75%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-6 text-sm text-white/70">
+                Priorytety: dostępność (A11y), spójne komponenty, czytelne stany UI i clean code.
+              </p>
+            </div>
+
+            <!-- Tools -->
+            <div
+              class="skills-card reveal rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-white/20 hover:bg-white/10"
+              data-skillcard
+            >
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold">Narzędzia</h3>
+                <span class="text-xs text-white/60">Workflow</span>
+              </div>
+
+              <div class="mt-5 space-y-4">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-white/85 font-semibold">Git / GitHub</span>
+                    <span class="text-white/50">70%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div class="skill-bar h-2 rounded-full bg-gradient-to-r from-accent to-accent2" style="width: 70%"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-white/85 font-semibold">Vercel / Deploy</span>
+                    <span class="text-white/50">65%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div class="skill-bar h-2 rounded-full bg-gradient-to-r from-accent to-accent2" style="width: 65%"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-white/85 font-semibold">Figma (handoff)</span>
+                    <span class="text-white/50">55%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div class="skill-bar h-2 rounded-full bg-gradient-to-r from-accent to-accent2" style="width: 55%"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-white/85 font-semibold">REST / Integracje</span>
+                    <span class="text-white/50">55%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div class="skill-bar h-2 rounded-full bg-gradient-to-r from-accent to-accent2" style="width: 55%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-6 text-sm text-white/70">
+                Lubię workflow „małe iteracje”: szybkie PR-y, czytelne commity, poprawki UX/A11y.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="o-mnie" class="mx-auto max-w-6xl px-4 py-16">
+        <div class="reveal mb-10">
+          <h2 class="text-2xl font-bold tracking-tight">O mnie</h2>
+          <p class="mt-2 max-w-2xl text-sm text-white/70">
+            Krótko o tym, jak pracuję i czego szukam w pierwszej roli komercyjnej.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div class="reveal rounded-2xl border border-white/10 bg-white/5 p-6 md:col-span-2 transition hover:border-white/20 hover:bg-white/10">
+            <h3 class="text-base font-bold">Krótko o mnie</h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/70">
+              Jestem początkującym front-end developerem, który konsekwentnie rozwija się w kierunku pracy komercyjnej.
+              Najlepiej czuję się w React + TypeScript i budowaniu interfejsów, które są szybkie, dostępne i przyjemne w użytkowaniu.
+            </p>
+
+            <h3 class="mt-6 text-base font-bold">Czego szukam</h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/70">
+              Szukam pierwszej pracy lub stażu w obszarze front-end development. Zależy mi na zespole z code review i dobrymi praktykami,
+              gdzie mogę szybko rosnąć i dowozić jakość UI.
+            </p>
+          </div>
+
+          <div class="reveal rounded-2xl border border-white/10 bg-ink2/40 p-6 transition hover:border-white/20 hover:bg-white/10">
+            <h3 class="text-base font-bold">Co mnie wyróżnia</h3>
+            <ul class="mt-4 space-y-3 text-sm text-white/70">
+              <li class="flex gap-2">
+                <span class="mt-1 h-2 w-2 rounded-full bg-accent"></span>
+                Szeroka orientacja w internecie i social mediach — myślę produktowo i UX-owo.
+              </li>
+              <li class="flex gap-2">
+                <span class="mt-1 h-2 w-2 rounded-full bg-accent2"></span>
+                Czysty kod: komponentowość, konsekwentne nazewnictwo, czytelne PR-y.
+              </li>
+              <li class="flex gap-2">
+                <span class="mt-1 h-2 w-2 rounded-full bg-accent"></span>
+                Podstawy back-endu pomagają w integracjach i komunikacji technicznej.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="kontakt" class="border-t border-white/10 bg-ink2/20">
+        <div class="mx-auto max-w-6xl px-4 py-16">
+          <div class="reveal mb-10">
+            <h2 class="text-2xl font-bold tracking-tight">Kontakt</h2>
+            <p class="mt-2 max-w-2xl text-sm text-white/70">
+              Najszybciej złapiesz mnie przez maila, telefon lub LinkedIn. Formularz wysyła wiadomość przez mailto (bez backendu).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+            <!-- Details -->
+            <div class="reveal rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-white/20 hover:bg-white/10">
+              <h3 class="text-base font-bold">Dane kontaktowe</h3>
+
+              <div class="mt-4 space-y-3 text-sm">
+                <p class="text-white/70 break-words">
+                  <span class="font-bold text-white/85">E-mail:</span>
+                  <a class="ml-2 text-white hover:text-white transition underline decoration-white/20 hover:decoration-white/50" href="mailto:papiezjakub4@gmail.com">
+                    papiezjakub4@gmail.com
+                  </a>
+                </p>
+                <p class="text-white/70">
+                  <span class="font-bold text-white/85">Telefon:</span>
+                  <a class="ml-2 text-white hover:text-white transition underline decoration-white/20 hover:decoration-white/50" href="tel:+48503779952">
+                    503 779 952
+                  </a>
+                </p>
+                <p class="text-white/70 break-words">
+                  <span class="font-bold text-white/85">LinkedIn:</span>
+                  <a
+                    class="ml-2 text-white hover:text-white transition underline decoration-white/20 hover:decoration-white/50"
+                    href="https://www.linkedin.com/in/jakub-papie%C5%BC-87804029b"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    linkedin.com/in/jakub-papież-87804029b
+                  </a>
+                </p>
+                <p class="text-white/70 break-words">
+                  <span class="font-bold text-white/85">GitHub:</span>
+                  <a
+                    class="ml-2 text-white hover:text-white transition underline decoration-white/20 hover:decoration-white/50"
+                    href="https://github.com/JakubPAP"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    github.com/JakubPAP
+                  </a>
+                </p>
+              </div>
+
+              <div class="mt-6 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10 hover:border-white/20"
+                  onclick="copyToClipboard('papiezjakub4@gmail.com', 'Skopiowano e-mail!')"
+                >
+                  Skopiuj e-mail
+                </button>
+                <button
+                  type="button"
+                  class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10 hover:border-white/20"
+                  onclick="copyToClipboard('503779952', 'Skopiowano numer!')"
+                >
+                  Skopiuj telefon
+                </button>
+              </div>
+
+              <p id="copyStatus" class="mt-4 text-xs text-white/60"></p>
+            </div>
+
+            <!-- Form (mailto prefill) -->
+            <div class="reveal rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-white/20 hover:bg-white/10">
+              <h3 class="text-base font-bold">Formularz</h3>
+
+              <form class="mt-5 space-y-4" onsubmit="return handleMailtoSubmit(event)">
+                <div>
+                  <label class="text-sm font-semibold text-white/80" for="name">Imię</label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    class="mt-2 w-full rounded-xl border border-white/10 bg-ink2/40 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/20"
+                    placeholder="Twoje imię"
+                  />
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold text-white/80" for="email">E-mail</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    class="mt-2 w-full rounded-xl border border-white/10 bg-ink2/40 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/20"
+                    placeholder="twoj@email.com"
+                  />
+                </div>
+
+                <div>
+                  <label class="text-sm font-semibold text-white/80" for="message">Wiadomość</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    required
+                    class="mt-2 w-full rounded-xl border border-white/10 bg-ink2/40 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/20"
+                    placeholder="Napisz, w czym mogę pomóc lub jaka jest rola."
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="shine inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-accent to-accent2 px-5 py-3 text-sm font-bold text-slate-950 transition hover:opacity-95 ring-1 ring-white/10"
+                >
+                  Wyślij wiadomość
+                </button>
+
+                <p id="formStatus" class="text-xs text-white/60">
+                  Po kliknięciu otworzy się klient pocztowy z uzupełnioną wiadomością.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="border-t border-white/10 bg-ink">
+        <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-10 md:flex-row md:items-center md:justify-between">
+          <p class="text-sm text-white/60">
+            © <span id="year"></span> Jakub Papież. All rights reserved.
+          </p>
+
+          <div class="flex flex-wrap gap-4 text-sm text-white/70">
+            <a class="u-anim hover:text-white transition" href="#projekty">Projekty</a>
+            <a class="u-anim hover:text-white transition" href="#kontakt">Kontakt</a>
+            <a class="u-anim hover:text-white transition" href="#top">Do góry</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- MODAL (shared) -->
+    <div
+      id="modalBackdrop"
+      class="modal-backdrop fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
+      role="presentation"
+      aria-hidden="true"
+    >
+      <div class="mx-auto flex min-h-full max-w-3xl items-end p-4 sm:items-center">
+        <div
+          id="modalPanel"
+          class="modal-panel w-full rounded-2xl border border-white/10 bg-ink p-6 shadow-xl"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modalTitle"
+          tabindex="-1"
+        >
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <p class="text-xs text-white/60">Szczegóły projektu</p>
+              <h3 id="modalTitle" class="mt-2 text-xl font-bold text-white">Tytuł</h3>
+            </div>
+
+            <button
+              id="modalClose"
+              type="button"
+              class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-bold text-white transition hover:bg-white/10 hover:border-white/20"
+              aria-label="Zamknij modal"
+            >
+              Zamknij
+            </button>
+          </div>
+
+          <div id="modalBody" class="mt-5 space-y-4 text-sm text-white/75">
+            <!-- injected -->
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-2">
+            <a
+              id="modalPrimaryLink"
+              class="shine inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-accent to-accent2 px-4 py-2 text-sm font-bold text-slate-950 transition hover:opacity-95 ring-1 ring-white/10"
+              href="#"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Otwórz projekt
+            </a>
+            <button
+              type="button"
+              class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/10 hover:border-white/20"
+              onclick="closeModal()"
+            >
+              Zamknij
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Reveal on scroll
+      const revealEls = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("is-visible");
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => io.observe(el));
+
+      // Smooth scroll with sticky header offset
+      const headerEl = document.getElementById("siteHeader");
+      function scrollToId(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const headerH = headerEl ? headerEl.offsetHeight : 0;
+        const y = el.getBoundingClientRect().top + window.scrollY - headerH - 10;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const href = a.getAttribute("href");
+          if (!href || href === "#") return;
+          const id = href.replace("#", "");
+          const targetEl = document.getElementById(id);
+          if (!targetEl) return;
+          e.preventDefault();
+          scrollToId(id);
+        });
+      });
+
+      // Mobile menu: toggle + lock scroll + close behavior
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      function openMenu() {
+        mobileMenu.classList.add("open");
+        menuBtn.classList.add("open");
+        menuBtn.setAttribute("aria-expanded", "true");
+        document.body.classList.add("overflow-hidden");
+      }
+      function closeMenu() {
+        mobileMenu.classList.remove("open");
+        menuBtn.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("overflow-hidden");
+      }
+      function toggleMenu() {
+        const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+        isOpen ? closeMenu() : openMenu();
+      }
+      menuBtn?.addEventListener("click", toggleMenu);
+
+      // Close menu when clicking a mobile link
+      mobileMenu?.addEventListener("click", (e) => {
+        const t = e.target;
+        if (t && t.tagName === "A") closeMenu();
+      });
+
+      // Close on Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeMenu();
+          closeModal();
+        }
+      });
+
+      // Close menu on click outside header (mobile)
+      document.addEventListener("click", (e) => {
+        const header = document.getElementById("siteHeader");
+        if (!header) return;
+        const isClickInside = header.contains(e.target);
+        const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+        if (!isClickInside && isOpen) closeMenu();
+      });
+
+      // Scrollspy (active nav link)
+      const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
+      const sections = ["projekty", "umiejetnosci", "o-mnie", "kontakt"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            navLinks.forEach((a) => {
+              const href = a.getAttribute("href") || "";
+              const isActive = href === "#" + id;
+              if (isActive) a.setAttribute("aria-current", "true");
+              else a.removeAttribute("aria-current");
+            });
+          });
+        },
+        { rootMargin: "-40% 0px -55% 0px", threshold: 0.01 }
+      );
+      sections.forEach((s) => spy.observe(s));
+
+      // Spotlight mousemove (interactive like premium landings)
+      function bindSpotlight(el) {
+        el.addEventListener("mousemove", (e) => {
+          const r = el.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 100;
+          const y = ((e.clientY - r.top) / r.height) * 100;
+          el.style.setProperty("--sx", x.toFixed(2) + "%");
+          el.style.setProperty("--sy", y.toFixed(2) + "%");
+        });
+      }
+      document.querySelectorAll(".spotlight").forEach(bindSpotlight);
+
+      // Card tilt (interactive)
+      function bindTilt(card) {
+        const max = 7; // degrees
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const rx = (py - 0.5) * -max;
+          const ry = (px - 0.5) * max;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "none";
+        });
+      }
+      document.querySelectorAll(".tilt-card").forEach(bindTilt);
+
+      // Skills bars animation on hover (subtle)
+      document.querySelectorAll("[data-skillcard]").forEach((card) => {
+        const bars = card.querySelectorAll(".skill-bar");
+        const reset = () => bars.forEach((b) => (b.style.transform = "scaleX(1)"));
+        const animate = () => bars.forEach((b) => (b.style.transform = "scaleX(1.04)"));
+        bars.forEach((b) => {
+          b.style.transformOrigin = "left";
+          b.style.transition = "transform 220ms ease";
+        });
+        card.addEventListener("mouseenter", animate);
+        card.addEventListener("mouseleave", reset);
+      });
+
+      // Copy helpers
+      async function copyToClipboard(text, message) {
+        const status = document.getElementById("copyStatus");
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = message;
+          status.className = "mt-4 text-xs text-emerald-300";
+        } catch (err) {
+          status.textContent = "Nie udało się skopiować. Skopiuj ręcznie: " + text;
+          status.className = "mt-4 text-xs text-amber-300";
+        }
+      }
+
+      // Mailto form submit (prefill)
+      function handleMailtoSubmit(e) {
+        e.preventDefault();
+        const name = (document.getElementById("name")?.value || "").trim();
+        const email = (document.getElementById("email")?.value || "").trim();
+        const msg = (document.getElementById("message")?.value || "").trim();
+
+        const subject = encodeURIComponent(`Kontakt z portfolio — ${name || "Wiadomość"}`);
+        const body = encodeURIComponent(
+          `Imię: ${name}\nE-mail: ${email}\n\nWiadomość:\n${msg}\n`
+        );
+
+        const mailto = `mailto:papiezjakub4@gmail.com?subject=${subject}&body=${body}`;
+        window.location.href = mailto;
+
+        const status = document.getElementById("formStatus");
+        status.textContent = "Otwieram klienta pocztowego z uzupełnioną wiadomością…";
+        status.className = "text-xs text-emerald-300";
+
+        return false;
+      }
+
+      // Modal data
+      const modalData = {
+        p1: {
+          title: "Pierwsza strona (GitHub Pages)",
+          link: "https://jakubpap.github.io/",
+          body: `
+            <p><span class="font-bold text-white">Cel:</span> pierwsza samodzielna strona, praca nad layoutem i strukturą.</p>
+            <p><span class="font-bold text-white">Zakres:</span> sekcje, nawigacja, podstawowe style i responsywność.</p>
+            <p><span class="font-bold text-white">Tech:</span> HTML, CSS, JavaScript.</p>
+            <p><span class="font-bold text-white">Co poprawiłbym dziś:</span> lepsza semantyka, spójny system odstępów, mocniejsze A11y i optymalizacja assets.</p>
+          `,
+        },
+        p2: {
+          title: "Odświeżona strona uczelni (Landing)",
+          link: "https://civitas-nextgen-landing.vercel.app/",
+          body: `
+            <p><span class="font-bold text-white">Cel:</span> poprawa prezentacji treści i czytelności, nowocześniejszy styl.</p>
+            <p><span class="font-bold text-white">Zakres:</span> sekcje, CTA, responsywność, układ i kontrast.</p>
+            <p><span class="font-bold text-white">Tech:</span> Next.js, Tailwind, Vercel.</p>
+            <p><span class="font-bold text-white">Rezultat:</span> przejrzysty landing gotowy do iteracji i rozbudowy.</p>
+          `,
+        },
+        p3: {
+          title: "UI Components Lab (portfolio module)",
+          link: "https://github.com/JakubPAP",
+          body: `
+            <p><span class="font-bold text-white">Cel:</span> mieć bazę komponentów do szybkiego składania kolejnych projektów.</p>
+            <p><span class="font-bold text-white">Zakres:</span> karty, przyciski, modal, formularze, nawigacja, stany hover/focus.</p>
+            <p><span class="font-bold text-white">Tech:</span> React, TypeScript, Tailwind.</p>
+            <p><span class="font-bold text-white">Następny krok:</span> dodać warianty komponentów i dokumentację (np. Storybook).</p>
+          `,
+        },
+      };
+
+      // Modal controls
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalPanel = document.getElementById("modalPanel");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBody = document.getElementById("modalBody");
+      const modalPrimaryLink = document.getElementById("modalPrimaryLink");
+      const modalClose = document.getElementById("modalClose");
+
+      let lastFocused = null;
+
+      function openModal(key) {
+        const data = modalData[key];
+        if (!data) return;
+
+        lastFocused = document.activeElement;
+
+        modalTitle.textContent = data.title;
+        modalBody.innerHTML = data.body;
+        modalPrimaryLink.href = data.link;
+
+        modalBackdrop.classList.add("open");
+        modalBackdrop.setAttribute("aria-hidden", "false");
+        document.body.classList.add("overflow-hidden");
+
+        // Focus modal
+        setTimeout(() => modalPanel.focus(), 0);
+      }
+
+      function closeModal() {
+        if (!modalBackdrop.classList.contains("open")) return;
+
+        modalBackdrop.classList.remove("open");
+        modalBackdrop.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("overflow-hidden");
+
+        if (lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-open-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.getAttribute("data-open-modal")));
+      });
+
+      modalClose?.addEventListener("click", closeModal);
+      modalBackdrop?.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      // Trap focus in modal (simple)
+      document.addEventListener("keydown", (e) => {
+        if (!modalBackdrop.classList.contains("open")) return;
+        if (e.key !== "Tab") return;
+
+        const focusable = modalPanel.querySelectorAll(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        );
+        const list = Array.from(focusable).filter((el) => el.offsetParent !== null);
+        if (!list.length) return;
+
+        const first = list[0];
+        const last = list[list.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
+
